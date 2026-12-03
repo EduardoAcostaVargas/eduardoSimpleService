@@ -35,7 +35,7 @@ class EduardoSimpleServiceApplicationTests {
                     "brand": "Test Shoe",
                     "model": "Test Model",
                     "price": 125.99,
-                    "shoeSize": 11
+                    "size": 11
                 }
                 """;
 

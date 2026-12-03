@@ -2,6 +2,7 @@ package org.example.eduardosimpleservice;
 
 import org.example.eduardosimpleservice.dto.LoginRequestDto;
 import org.example.eduardosimpleservice.dto.LoginResponseDto;
+import org.example.eduardosimpleservice.security.JwtService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -18,9 +19,11 @@ import org.springframework.web.bind.annotation.RestController;
 public class AuthController {
 
     private final AuthenticationManager authenticationManager;
+    private final JwtService jwtService;
 
-    public AuthController(AuthenticationManager authenticationManager) {
+    public AuthController(AuthenticationManager authenticationManager, JwtService jwtService) {
         this.authenticationManager = authenticationManager;
+        this.jwtService = jwtService;
     }
 
     @PostMapping("login")
@@ -33,10 +36,14 @@ public class AuthController {
                     )
             );
 
+            String token = jwtService.generateToken(authentication);
+
             return ResponseEntity.ok(
                     new LoginResponseDto(
                             "Login successful",
-                            authentication.getName()
+                            authentication.getName(),
+                            token,
+                            "Bearer"
                     )
             );
         } catch (AuthenticationException ex) {
