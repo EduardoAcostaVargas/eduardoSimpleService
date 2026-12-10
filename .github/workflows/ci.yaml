@@ -47,6 +47,10 @@
 
         - name: Run Tests
           run: ./gradlew test
+          env:
+            SPRING_DATASOURCE_URL: jdbc:mysql://localhost:3306/shoestore
+            SPRING_DATASOURCE_USERNAME: shoestore_app
+            SPRING_DATASOURCE_PASSWORD: password123!
 
         - name: Build application
           run: ./gradlew build -x test
