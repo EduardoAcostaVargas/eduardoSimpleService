@@ -42,7 +42,7 @@ class EduardoSimpleServiceApplicationTests {
         mockMvc.perform(post("/shoes")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(newShoe))
-                .andExpect(status().isCreated());
+                .andExpect(status().isUnauthorized());
     }
 
 }

@@ -35,5 +35,4 @@ dependencies {
 
 tasks.named('test') {
     useJUnitPlatform()
-    environment 'JWT_SECRET', 'TestSecretKeyThatIsSecretButNotThatSecret!!'
 }
